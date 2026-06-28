@@ -86,8 +86,6 @@ export function CartDrawer({
 ${itemSummary}
 -----------------------------------
 *एकूण किंमत:* ₹${subtotal}
-*वितरण शुल्क:* ${deliveryFee === 0 ? "मोफत" : `₹${deliveryFee}`}
-*एकूण देय रक्कम:* ₹${total}
 
 *वितरण पत्ता तपशील:*
 *नाव:* ${shippingDetails.name}
@@ -101,9 +99,7 @@ ${itemSummary}
 -----------------------------------
 ${itemSummary}
 -----------------------------------
-*Subtotal:* ₹${subtotal}
-*Delivery Fee:* ${deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}
-*Total Amount:* ₹${total}
+*Total Amount:* ₹${subtotal}
 
 *Delivery Details:*
 *Name:* ${shippingDetails.name}
