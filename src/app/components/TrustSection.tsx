@@ -4,6 +4,7 @@ import { TranslationDict } from "../utils/translations";
 
 interface TrustSectionProps {
   t: TranslationDict;
+  lang: "en" | "mr";
 }
 
 function useCountUp(target: number, duration: number, started: boolean) {
@@ -83,7 +84,7 @@ function StatCard({ stat, started }: { stat: { value: number; suffix: string; la
   );
 }
 
-export function TrustSection({ t }: TrustSectionProps) {
+export function TrustSection({ t, lang }: TrustSectionProps) {
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -97,10 +98,10 @@ export function TrustSection({ t }: TrustSectionProps) {
   }, []);
 
   const stats = [
-    { value: 3, suffix: "+", label: t.lang === "mr" ? "वर्षांचा अनुभव" : "Years Experience", icon: Trophy },
-    { value: 600, suffix: "+", label: t.lang === "mr" ? "आनंदी ग्राहक" : "Happy Customers", icon: Smile },
-    { value: 5, suffix: "", label: t.lang === "mr" ? "उत्कृष्ट उत्पादने" : "Premium Products", icon: Leaf },
-    { value: 100, suffix: "%", label: t.lang === "mr" ? "नैसर्गिक घटक" : "Natural Ingredients", icon: Sparkles },
+    { value: 3, suffix: "+", label: lang === "mr" ? "वर्षांचा अनुभव" : "Years Experience", icon: Trophy },
+    { value: 600, suffix: "+", label: lang === "mr" ? "आनंदी ग्राहक" : "Happy Customers", icon: Smile },
+    { value: 5, suffix: "", label: lang === "mr" ? "उत्कृष्ट उत्पादने" : "Premium Products", icon: Leaf },
+    { value: 100, suffix: "%", label: lang === "mr" ? "नैसर्गिक घटक" : "Natural Ingredients", icon: Sparkles },
   ];
 
   return (
@@ -136,7 +137,7 @@ export function TrustSection({ t }: TrustSectionProps) {
               marginBottom: "8px",
             }}
           >
-            {t.lang === "mr" ? "आमची कामगिरी" : "Our Achievements"}
+            {lang === "mr" ? "आमची कामगिरी" : "Our Achievements"}
           </p>
           <h2
             style={{
@@ -146,7 +147,7 @@ export function TrustSection({ t }: TrustSectionProps) {
               color: "#fff",
             }}
           >
-            {t.lang === "mr" ? "हजारोंचा विश्वास" : "Trusted by Thousands"}
+            {lang === "mr" ? "हजारोंचा विश्वास" : "Trusted by Thousands"}
           </h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">

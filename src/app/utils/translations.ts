@@ -137,6 +137,16 @@ export interface TranslationDict {
     noReviews: string;
     brandOrigin: string;
   };
+  videos: {
+    tagline: string;
+    title: string;
+    oilTitle: string;
+    oilDesc: string;
+    oilBadge: string;
+    rangeTitle: string;
+    rangeDesc: string;
+    rangeBadge: string;
+  };
 }
 
 export const translations: Record<"en" | "mr", TranslationDict> = {
@@ -547,6 +557,16 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       noReviews: "Be the first to review this product!",
       brandOrigin: "SuAadi Herbal Delights • Maharashtra",
     },
+    videos: {
+      tagline: "See the Purity in Action",
+      title: "Watch Our Story & Products",
+      oilTitle: "SuAadi Herbal Hair Oil Journey",
+      oilDesc: "Discover how we prepare our traditional, organic Bhringraj & Amla infused hair oil. Formulated to reduce hair fall and strengthen hair roots naturally.",
+      oilBadge: "Traditional Prep",
+      rangeTitle: "Our Complete Herbal Care Range",
+      rangeDesc: "Explore our premium handcrafted three-step care system: Neem & Shikakai Shampoo, Herbal Hair Soap, and Honey & Rose Body Wash.",
+      rangeBadge: "Product Showcase",
+    },
   },
   mr: {
     nav: {
@@ -954,6 +974,16 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       submitReview: "अभिप्राय पाठवा",
       noReviews: "या उत्पादनाचे पुनरावलोकन करणारे पहिले व्हा!",
       brandOrigin: "सुआदि हर्बल डिलाइट्स • महाराष्ट्र",
+    },
+    videos: {
+      tagline: "कृतीमध्ये शुद्धता पहा",
+      title: "आमचा प्रवास आणि उत्पादने पहा",
+      oilTitle: "सुआदि हर्बल हेअर ऑइलचा प्रवास",
+      oilDesc: "आमचे पारंपारिक, सेंद्रिय भृंगराज आणि आवळा मिश्रित केसांचे तेल कसे तयार केले जाते ते पहा. हे तेल नैसर्गिकरित्या केस गळती कमी करण्यासाठी आणि मुळे मजबूत करण्यासाठी बनविलेले आहे.",
+      oilBadge: "पारंपारिक कृती",
+      rangeTitle: "आमची संपूर्ण हर्बल काळजी श्रेणी",
+      rangeDesc: "आमची प्रीमियम हस्तनिर्मित तीन-चरण काळजी प्रणाली पहा: कडुनिंब आणि शिकाकाई शॅम्पू, हर्बल हेअर सोप, आणि मध आणि गुलाब बॉडी वॉश.",
+      rangeBadge: "उत्पादन प्रात्यक्षिक",
     },
   },
 };

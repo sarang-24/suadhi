@@ -23,6 +23,7 @@ import { GalleryLightbox } from "./components/GalleryLightbox";
 import { AdminDashboard } from "./components/AdminDashboard";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { RoutineQuiz } from "./components/RoutineQuiz";
+import { VideoShowcase } from "./components/VideoShowcase";
 
 // Import translation dictionary
 import { translations } from "./utils/translations";
@@ -452,7 +453,8 @@ export default function App() {
           {currentPage === "home" && (
             <>
               <HeroSection t={t} onPageChange={handlePageChange} />
-              <TrustSection t={t} />
+              <TrustSection t={t} lang={lang} />
+              <VideoShowcase lang={lang} t={t} />
               <AboutSection
                 t={t}
                 isTeaser={true}
