@@ -51,6 +51,29 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
         overflow: "hidden",
       }}
     >
+      {/* Background Video */}
+      <motion.video
+        autoPlay
+        loop
+        muted
+        playsInline
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.08 }}
+        transition={{ duration: 2.5, ease: "easeInOut" }}
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      >
+        <source src="/videos/about_shampoo_oil_body_wash.mp4" type="video/mp4" />
+      </motion.video>
+
       {/* Decorative botanical background */}
       <div
         style={{
@@ -74,7 +97,7 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
         </div>
       ))}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" style={{ position: "relative", zIndex: 10 }}>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <motion.div
@@ -391,7 +414,7 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
       </div>
 
       {/* Scroll indicator */}
-      <div className="flex justify-center pb-8">
+      <div className="flex justify-center pb-8" style={{ position: "relative", zIndex: 10 }}>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}

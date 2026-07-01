@@ -20,9 +20,13 @@ import { FloatingButtons } from "./components/FloatingButtons";
 import { CartDrawer } from "./components/CartDrawer";
 import { ProductDetailsModal } from "./components/ProductDetailsModal";
 import { GalleryLightbox } from "./components/GalleryLightbox";
-import { AdminDashboard } from "./components/AdminDashboard";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { RoutineQuiz } from "./components/RoutineQuiz";
+import { lazy, Suspense } from "react";
+
+const AdminDashboard = lazy(() =>
+  import("./components/AdminDashboard").then((m) => ({ default: m.AdminDashboard }))
+);
 import { VideoShowcase } from "./components/VideoShowcase";
 
 // Import translation dictionary
@@ -305,14 +309,21 @@ export default function App() {
       loadProducts();
     };
 
+    const handleGoToQuiz = () => {
+      setCurrentPage("quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     window.addEventListener("suaadi_rating_recalculated", handleRecalculate);
     window.addEventListener("suaadi_reviews_updated", handleReviewsUpdated);
     window.addEventListener("suaadi_products_updated", handleProductsUpdated);
+    window.addEventListener("suaadi_go_to_quiz", handleGoToQuiz);
 
     return () => {
       window.removeEventListener("suaadi_rating_recalculated", handleRecalculate);
       window.removeEventListener("suaadi_reviews_updated", handleReviewsUpdated);
       window.removeEventListener("suaadi_products_updated", handleProductsUpdated);
+      window.removeEventListener("suaadi_go_to_quiz", handleGoToQuiz);
     };
   }, []);
 
@@ -716,20 +727,36 @@ export default function App() {
 
           {currentPage === "admin" && isAdminUnlocked && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <AdminDashboard 
-                lang={lang}
-                onLogout={() => {
-                  setIsAdminUnlocked(false);
-                  handlePageChange("home");
-                }} 
-              />
+              <Suspense fallback={
+                <div style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  minHeight: "50vh",
+                  color: "#2E5B1C",
+                  fontFamily: "'Poppins', sans-serif",
+                  gap: "12px"
+                }}>
+                  <Leaf className="animate-spin text-[#C8A96A]" size={36} />
+                  <span style={{ fontSize: "14px", fontWeight: 600 }}>Loading Admin Panel...</span>
+                </div>
+              }>
+                <AdminDashboard 
+                  lang={lang}
+                  onLogout={() => {
+                    setIsAdminUnlocked(false);
+                    handlePageChange("home");
+                  }} 
+                />
+              </Suspense>
             </div>
           )}
         </motion.div>
       </AnimatePresence>
 
       <Footer t={t} onPageChange={handlePageChange} />
-      <FloatingButtons />
+      <FloatingButtons lang={lang} />
 
       {/* Cart Drawer Overlay */}
       <CartDrawer
