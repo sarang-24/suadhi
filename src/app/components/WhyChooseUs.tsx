@@ -45,8 +45,17 @@ export function WhyChooseUs({ t }: WhyChooseUsProps) {
       style={{
         background: "linear-gradient(180deg, #FFF8F0 0%, #f1f8eb 100%)",
         padding: "100px 0",
+        position: "relative",
+        overflow: "hidden"
       }}
     >
+      {/* Decorative leaf backgrounds */}
+      <div className="absolute top-10 left-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[20deg] hidden md:block">
+        <Leaf size={220} strokeWidth={0.5} />
+      </div>
+      <div className="absolute bottom-10 right-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[-45deg] hidden md:block">
+        <Leaf size={240} strokeWidth={0.5} />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -69,11 +78,16 @@ export function WhyChooseUs({ t }: WhyChooseUsProps) {
               fontWeight: 700,
               fontSize: "clamp(28px, 4vw, 44px)",
               color: "#2E5B1C",
-              marginBottom: "16px",
+              marginBottom: "8px",
             }}
           >
             {t.whyUs.title}
           </h2>
+          <div className="flex items-center justify-center gap-1.5 mb-6 text-[#4F7D1B]/30">
+            <div className="h-[1px] w-12 bg-current" />
+            <Leaf size={16} className="text-[#C8A96A]" />
+            <div className="h-[1px] w-12 bg-current" />
+          </div>
           <p
             style={{
               fontFamily: "'Inter', sans-serif",

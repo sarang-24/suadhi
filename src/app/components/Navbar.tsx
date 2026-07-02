@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, ShoppingBag, MessageCircle, Leaf, Settings } from "lucide-react";
+import { Menu, X, ShoppingBag, Leaf, Settings } from "lucide-react";
 
 interface NavbarProps {
   cartCount: number;
@@ -54,10 +54,11 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
     { label: t.nav.home, page: "home" },
     { label: t.nav.about, page: "about" },
     { label: t.nav.products, page: "products" },
-    { label: t.nav.quiz, page: "quiz" },
+    { label: lang === "mr" ? "क्विझ" : "Quiz", page: "quiz" },
     { label: t.nav.events, page: "events" },
     { label: t.nav.reviews, page: "reviews" },
     { label: t.nav.contact, page: "contact" },
+    { label: lang === "mr" ? "ट्रॅक" : "Track", page: "tracking" },
   ];
 
   return (
@@ -95,7 +96,7 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
           </button>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1.5">
             {links.map((link) => (
               <button
                 key={link.page}
@@ -106,12 +107,12 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
                     ? (useDarkTheme ? "#C8A96A" : "#4F7D1B") 
                     : (useDarkTheme ? "rgba(255,248,240,0.75)" : "#444"),
                   fontWeight: currentPage === link.page ? 600 : 450,
-                  fontSize: "14px",
+                  fontSize: "13px",
                   borderBottom: currentPage === link.page 
                     ? (useDarkTheme ? "2px solid #C8A96A" : "2px solid #4F7D1B") 
                     : "2px solid transparent",
                   transition: "all 0.2s",
-                  padding: "4px 12px",
+                  padding: "4px 8px",
                   background: "none",
                   cursor: "pointer",
                 }}
@@ -123,7 +124,7 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5">
             {/* Language Toggle */}
             <button
               onClick={() => onLangChange(lang === "en" ? "mr" : "en")}
@@ -216,28 +217,6 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
               </button>
             )}
 
-            <a
-              href="https://wa.me/918108005539"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                background: "#25D366",
-                color: "#fff",
-                fontFamily: "'Poppins', sans-serif",
-                fontSize: "13px",
-                fontWeight: 500,
-                padding: "8px 16px",
-                borderRadius: "50px",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                textDecoration: "none",
-                boxShadow: "0 2px 12px rgba(37,211,102,0.3)",
-              }}
-            >
-              <MessageCircle size={15} />
-              WhatsApp
-            </a>
             <button
               onClick={() => handleNavClick("products")}
               style={{
@@ -261,7 +240,7 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
           </div>
 
           {/* Mobile Menu Toggle, Cart & Language */}
-          <div className="flex items-center gap-1.5 md:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             {/* Mobile Language Button */}
             <button
               onClick={() => onLangChange(lang === "en" ? "mr" : "en")}
@@ -343,7 +322,7 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
             backdropFilter: "blur(20px)",
             borderTop: "1px solid rgba(79,125,27,0.1)",
           }}
-          className="md:hidden px-4 pb-4"
+          className="lg:hidden px-4 pb-4"
         >
           {links.map((link) => (
             <button

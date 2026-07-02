@@ -31,6 +31,8 @@ export function Footer({ t, onPageChange }: FooterProps) {
     { label: t.nav.home, target: "home" },
     { label: t.nav.about, target: "about" },
     { label: t.nav.products, target: "products" },
+    { label: t.nav.quiz, target: "quiz" },
+    { label: t.lang === "mr" ? "ऑर्डर ट्रॅकिंग" : "Track Order", target: "tracking" },
     { label: t.nav.events, target: "events" },
     { label: t.nav.reviews, target: "reviews" },
     { label: t.nav.contact, target: "contact" },

@@ -62,6 +62,7 @@ export function RoutineQuiz({
   const [step, setStep] = useState<"intro" | number | "analyzing" | "results">("intro");
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [analysisStep, setAnalysisStep] = useState(0);
+  const [activeDoshaTab, setActiveDoshaTab] = useState<"vata" | "pitta" | "kapha">("vata");
 
   // Localized Quiz Data
   const quizData = {
@@ -346,7 +347,7 @@ export function RoutineQuiz({
   const recommendation = step === "results" ? getRecommendation() : null;
 
   return (
-    <div className="min-h-[85vh] py-16 px-4 bg-[#FFF8F0] relative overflow-hidden flex items-center justify-center">
+    <div className="min-h-[85vh] py-16 px-4 bg-[#FFF8F0] relative overflow-hidden flex flex-col items-center justify-start gap-8">
       {/* Decorative leaf backgrounds */}
       <div className="absolute top-10 right-[-5%] opacity-5 text-[#4F7D1B] pointer-events-none rotate-[45deg]">
         <Leaf size={240} strokeWidth={0.5} />
@@ -662,6 +663,109 @@ export function RoutineQuiz({
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+
+      {/* Ayurvedic Elements & Dosha Guide Section */}
+      <div className="max-w-3xl w-full bg-white/80 backdrop-blur-md rounded-[32px] p-6 md:p-10 border border-[#4F7D1B]/15 shadow-xl">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-1.5 bg-[#FFF8F0] px-4 py-1.5 rounded-full border border-[#4F7D1B]/10 text-[#4F7D1B] text-xs font-semibold uppercase tracking-wider mb-3">
+            <Sparkles size={13} className="text-[#C8A96A]" /> {t.dosha.guideTitle}
+          </div>
+          <p className="text-stone-600 text-xs md:text-sm leading-relaxed max-w-xl mx-auto">
+            {t.dosha.guideSubtitle}
+          </p>
+        </div>
+
+        {/* Tab Selection Row */}
+        <div className="flex justify-center gap-2.5 mb-8 flex-wrap">
+          {[
+            { key: "vata", label: t.dosha.vataTitle, icon: Wind, color: "#C8A96A", bg: "rgba(200,169,106,0.08)" },
+            { key: "pitta", label: t.dosha.pittaTitle, icon: Flame, color: "#D32F2F", bg: "rgba(211,47,47,0.08)" },
+            { key: "kapha", label: t.dosha.kaphaTitle, icon: Droplets, color: "#1B7D5A", bg: "rgba(27,125,90,0.08)" },
+          ].map((tab) => {
+            const TabIcon = tab.icon;
+            const isActive = activeDoshaTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                onClick={() => setActiveDoshaTab(tab.key as any)}
+                style={{
+                  borderColor: isActive ? tab.color : "rgba(79, 125, 27, 0.1)",
+                  backgroundColor: isActive ? tab.bg : "#fff",
+                  color: isActive ? tab.color : "#666",
+                  boxShadow: isActive ? `0 4px 14px ${tab.color}15` : "none",
+                }}
+                className="flex items-center gap-2 px-5 py-3 rounded-2xl border text-xs md:text-sm font-bold transition-all duration-200 cursor-pointer hover:scale-[1.01]"
+              >
+                <TabIcon size={16} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Tab Details */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeDoshaTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            style={{
+              background: "#ffffff",
+              border: "1px solid rgba(79,125,27,0.08)",
+              borderRadius: "24px",
+              padding: "24px",
+              boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
+            }}
+            className="space-y-6"
+          >
+            {/* Subheader */}
+            <div className="flex items-center gap-2 mb-2 pb-3 border-b border-stone-100">
+              <span className="bg-[#FFF8F0] text-[#4F7D1B] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#4F7D1B]/10">
+                {activeDoshaTab === "vata" ? t.dosha.vataSub : activeDoshaTab === "pitta" ? t.dosha.pittaSub : t.dosha.kaphaSub}
+              </span>
+            </div>
+
+            {/* Content Details Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs md:text-sm">
+              {/* Characteristics Column */}
+              <div className="space-y-2">
+                <h5 className="font-bold text-[#2E5B1C] uppercase tracking-wide text-xs">
+                  {lang === "mr" ? "केस आणि त्वचा वैशिष्ट्ये" : "Hair & Skin Traits"}
+                </h5>
+                <p className="text-stone-600 leading-relaxed">
+                  {activeDoshaTab === "vata" ? t.dosha.vataTraits : activeDoshaTab === "pitta" ? t.dosha.pittaTraits : t.dosha.kaphaTraits}
+                </p>
+              </div>
+
+              {/* Diet Tips Column */}
+              <div className="space-y-2">
+                <h5 className="font-bold text-[#2E5B1C] uppercase tracking-wide text-xs">
+                  {lang === "mr" ? "आहार आणि जीवनशैली" : "Diet & Lifestyle"}
+                </h5>
+                <p className="text-stone-600 leading-relaxed">
+                  {activeDoshaTab === "vata" ? t.dosha.vataDiet : activeDoshaTab === "pitta" ? t.dosha.pittaDiet : t.dosha.kaphaDiet}
+                </p>
+              </div>
+
+              {/* Sourced Herbs Column */}
+              <div className="space-y-2">
+                <h5 className="font-bold text-[#2E5B1C] uppercase tracking-wide text-xs">
+                  {lang === "mr" ? "उपयुक्त औषधी वनस्पती" : "Beneficial Herbs"}
+                </h5>
+                <p className="text-stone-600 leading-relaxed">
+                  {activeDoshaTab === "vata" ? t.dosha.vataHerbs : activeDoshaTab === "pitta" ? t.dosha.pittaHerbs : t.dosha.kaphaHerbs}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="mt-8 text-center text-[10px] text-stone-400 font-semibold italic">
+          {t.dosha.clickPrompt}
+        </div>
       </div>
     </div>
   );

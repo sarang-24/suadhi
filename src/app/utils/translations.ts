@@ -147,6 +147,60 @@ export interface TranslationDict {
     rangeDesc: string;
     rangeBadge: string;
   };
+  search: {
+    placeholder: string;
+    sortBy: string;
+    priceLowHigh: string;
+    priceHighLow: string;
+    rating: string;
+    noResults: string;
+  };
+  tracking: {
+    title: string;
+    subtitle: string;
+    orderIdLabel: string;
+    lookupPlaceholder: string;
+    trackBtn: string;
+    orderPlaced: string;
+    orderPlacedDesc: string;
+    processing: string;
+    processingDesc: string;
+    dispatched: string;
+    dispatchedDesc: string;
+    delivered: string;
+    deliveredDesc: string;
+    estimatedDelivery: string;
+    summaryTitle: string;
+    itemsPurchased: string;
+    deliveryDetails: string;
+    needHelp: string;
+    needHelpDesc: string;
+    orderNotFound: string;
+    orderNotFoundDesc: string;
+    backToHome: string;
+    statusPending: string;
+    statusCompleted: string;
+  };
+  dosha: {
+    guideTitle: string;
+    guideSubtitle: string;
+    clickPrompt: string;
+    vataTitle: string;
+    vataSub: string;
+    vataTraits: string;
+    vataDiet: string;
+    vataHerbs: string;
+    pittaTitle: string;
+    pittaSub: string;
+    pittaTraits: string;
+    pittaDiet: string;
+    pittaHerbs: string;
+    kaphaTitle: string;
+    kaphaSub: string;
+    kaphaTraits: string;
+    kaphaDiet: string;
+    kaphaHerbs: string;
+  };
 }
 
 export const translations: Record<"en" | "mr", TranslationDict> = {
@@ -567,6 +621,60 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       rangeDesc: "Explore our premium handcrafted three-step care system: Neem & Shikakai Shampoo, Herbal Hair Soap, and Honey & Rose Body Wash.",
       rangeBadge: "Product Showcase",
     },
+    search: {
+      placeholder: "Search products by name, tag, or ingredients...",
+      sortBy: "Sort By",
+      priceLowHigh: "Price: Low to High",
+      priceHighLow: "Price: High to Low",
+      rating: "Customer Rating",
+      noResults: "No products found matching your search.",
+    },
+    tracking: {
+      title: "Track Your Order",
+      subtitle: "Check the current delivery progress and invoice of your Ayurvedic products.",
+      orderIdLabel: "Order ID",
+      lookupPlaceholder: "Enter Order ID (e.g. ORD-1719245501000)",
+      trackBtn: "Track Order",
+      orderPlaced: "Order Placed",
+      orderPlacedDesc: "We have received your order details and are confirming payment.",
+      processing: "Processing",
+      processingDesc: "Your handcrafted herbal products are being packaged with care.",
+      dispatched: "Completed / Dispatched",
+      dispatchedDesc: "Your package is on its way via our courier partner.",
+      delivered: "Delivered",
+      deliveredDesc: "Your package has been safely delivered to your doorstep.",
+      estimatedDelivery: "Estimated Delivery: 2-3 business days",
+      summaryTitle: "Order Receipt",
+      itemsPurchased: "Items Purchased",
+      deliveryDetails: "Delivery Details",
+      needHelp: "Need Help with your Order?",
+      needHelpDesc: "Click to chat directly with our customer care on WhatsApp.",
+      orderNotFound: "Order Not Found",
+      orderNotFoundDesc: "We couldn't find any order matching this ID. Please double check the ID and try again.",
+      backToHome: "Return to Home",
+      statusPending: "Pending Approval",
+      statusCompleted: "Dispatched / Complete",
+    },
+    dosha: {
+      guideTitle: "Ayurvedic Elements & Dosha Guide",
+      guideSubtitle: "According to Ayurveda, every individual and hair/skin type is governed by three primary life forces (Doshas).",
+      clickPrompt: "Click the elements above to explore the characteristics, dietary tips, and beneficial herbs for each profile.",
+      vataTitle: "Vata (Air & Space)",
+      vataSub: "Nourishing & Hydrating Care",
+      vataTraits: "Vata hair is typically dry, frizzy, and prone to split ends. Vata skin feels tight, dry, and lacks natural oils, especially in cold weather.",
+      vataDiet: "Incorporate warm, nourishing foods like sesame seeds, ghee, sweet fruits, and well-cooked vegetables. Stay hydrated.",
+      vataHerbs: "Amla, Bhringraj, and Sesame Oil help condition dry strands, seal the cuticles, and deeply hydrate the skin.",
+      pittaTitle: "Pitta (Fire & Water)",
+      pittaSub: "Soothing & Calming Protection",
+      pittaTraits: "Pitta hair holds excess heat, leading to premature greying or fragile roots. Pitta skin is sensitive, prone to redness, rashes, and breakouts.",
+      pittaDiet: "Prefer cooling foods like coconut, cucumber, sweet melons, and leafy greens. Avoid hot spices and fried food.",
+      pittaHerbs: "Aloe Vera, Neem, and Wild Turmeric naturally cool the scalp, calm skin inflammation, and provide anti-bacterial healing.",
+      kaphaTitle: "Kapha (Earth & Water)",
+      kaphaSub: "Purifying & Cleansing Balance",
+      kaphaTraits: "Kapha hair is thick but prone to oiliness, heavy buildup, and sticky dandruff. Kapha skin is oily, with large pores and cystic acne.",
+      kaphaDiet: "Choose light, warm, and stimulating foods like ginger, garlic, apples, and lentils. Limit heavy creams, sugar, and cold dairy.",
+      kaphaHerbs: "Tulsi, Shikakai, and Fenugreek deeply cleanse the scalp, control excess sebum production, and eliminate dandruff.",
+    },
   },
   mr: {
     nav: {
@@ -984,6 +1092,60 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       rangeTitle: "आमची संपूर्ण हर्बल काळजी श्रेणी",
       rangeDesc: "आमची प्रीमियम हस्तनिर्मित तीन-चरण काळजी प्रणाली पहा: कडुनिंब आणि शिकाकाई शॅम्पू, हर्बल हेअर सोप, आणि मध आणि गुलाब बॉडी वॉश.",
       rangeBadge: "उत्पादन प्रात्यक्षिक",
+    },
+    search: {
+      placeholder: "नाव, टॅग किंवा घटकांद्वारे उत्पादने शोधा...",
+      sortBy: "क्रमवारी लावा",
+      priceLowHigh: "किंमत: कमी ते जास्त",
+      priceHighLow: "किंमत: जास्त ते कमी",
+      rating: "ग्राहक मूल्यांकन",
+      noResults: "तुमच्या शोधाशी जुळणारे कोणतेही उत्पादन आढळले नाही.",
+    },
+    tracking: {
+      title: "तुमची ऑर्डर ट्रॅक करा",
+      subtitle: "तुमच्या आयुर्वेदिक उत्पादनांच्या वितरणाची सद्य प्रगती आणि पावती तपासा.",
+      orderIdLabel: "ऑर्डर आयडी",
+      lookupPlaceholder: "ऑर्डर आयडी प्रविष्ट करा (उदा. ORD-1719245501000)",
+      trackBtn: "ऑर्डर ट्रॅक करा",
+      orderPlaced: "ऑर्डर नोंदवली",
+      orderPlacedDesc: "आम्हाला तुमच्या ऑर्डरचे तपशील मिळाले आहेत आणि आम्ही पेमेंटची पडताळणी करत आहोत.",
+      processing: "प्रक्रिया सुरू",
+      processingDesc: "तुमची हस्तनिर्मित हर्बल उत्पादने काळजीपूर्वक पॅक केली जात आहेत.",
+      dispatched: "पूर्ण / पाठवले (Dispatched)",
+      dispatchedDesc: "तुमचे पॅकेज आमच्या कुरिअर भागीदाराद्वारे मार्गावर आहे.",
+      delivered: "वितरित (Delivered)",
+      deliveredDesc: "तुमचे पॅकेज तुमच्या दाराशी सुरक्षितपणे पोहोचवले गेले आहे.",
+      estimatedDelivery: "अंदाजे वितरण: २-३ व्यावसायिक दिवस",
+      summaryTitle: "ऑर्डर पावती",
+      itemsPurchased: "खरेदी केलेल्या वस्तू",
+      deliveryDetails: "वितरण तपशील पत्ता",
+      needHelp: "ऑर्डरबद्दल काही मदत हवी आहे?",
+      needHelpDesc: "व्हाट्सएपवर आमच्या ग्राहक सेवा प्रतिनिधीशी थेट चॅट करण्यासाठी येथे क्लिक करा.",
+      orderNotFound: "ऑर्डर सापडली नाही",
+      orderNotFoundDesc: "या आयडीशी जुळणारी कोणतीही ऑर्डर आम्हाला आढळली नाही. कृपया आयडी पुन्हा तपासा आणि प्रयत्न करा.",
+      backToHome: "मुख्यपृष्ठावर जा",
+      statusPending: "मंजुरी प्रलंबित",
+      statusCompleted: "पाठवले / पूर्ण",
+    },
+    dosha: {
+      guideTitle: "आयुर्वेदिक घटक आणि दोष मार्गदर्शक",
+      guideSubtitle: "आयुर्वेदानुसार, प्रत्येक व्यक्ती आणि केस/त्वचेचा प्रकार तीन प्राथमिक जीवन शक्तींद्वारे (दोष) नियंत्रित केला जातो.",
+      clickPrompt: "प्रत्येक दोषाची वैशिष्ट्ये, आहाराच्या टिप्स आणि उपयुक्त औषधी वनस्पती जाणून घेण्यासाठी वरील घटकांवर क्लिक करा.",
+      vataTitle: "वात (हवा आणि आकाश)",
+      vataSub: "पोषक आणि हायड्रेटिंग काळजी",
+      vataTraits: "वात दोष असलेले केस सामान्यतः कोरडे, विस्कटलेले आणि दुभंगलेले असतात. वात त्वचा कोरडी वाटते आणि विशेषतः हिवाळ्यात नैसर्गिक तेलाची कमतरता असते.",
+      vataDiet: "उष्ण, पौष्टिक अन्न जसे की तीळ, तूप, गोड फळे आणि शिजवलेल्या भाज्या आहारा समाविष्ट करा. भरपूर पाणी प्या.",
+      vataHerbs: "आवळा, भृंगराज आणि तीळ तेल कोरड्या केसांना कंडिशन करण्यासाठी, मूळ मजबूत करण्यासाठी आणि त्वचेला खोलवर हायड्रेट करण्यासाठी उपयुक्त ठरतात.",
+      pittaTitle: "पित्त (अग्नी आणि पाणी)",
+      pittaSub: "शांत आणि सुखदायक संरक्षण",
+      pittaTraits: "पित्त दोषामुळे टाळूमध्ये जास्त उष्णता निर्माण होते, ज्यामुळे केस अकाली पांढरे किंवा मुळे नाजूक होतात. पित्त त्वचा अत्यंत संवेदनशील असते, त्यावर लालसरपणा आणि पुरळ येण्याची शक्यता असते.",
+      pittaDiet: "थंड अन्नपदार्थ जसे की नारळ, काकडी, गोड टरबूज आणि पालेभाज्यांना प्राधान्य द्या. तिखट आणि तळलेले पदार्थ टाळा.",
+      pittaHerbs: "कोरफड, कडुनिंब आणि रानहळद नैसर्गिकरित्या टाळू थंड ठेवतात, त्वचेची जळजळ शांत करतात आणि जंतूनाशक संरक्षण देतात.",
+      kaphaTitle: "कफ (पृथ्वी आणि पाणी)",
+      kaphaSub: "शुद्धीकरण आणि संतुलित काळजी",
+      kaphaTraits: "कफ दोष असलेले केस दाट असतात पण ते तेलकट असतात आणि टाळूवर कोंडा होण्याची शक्यता जास्त असते. कफ त्वचा तेलकट असते, त्यावर मोठे छिद्र आणि मुरुम असतात.",
+      kaphaDiet: "हलके, उष्ण आणि पचनास सुलभ अन्न जसे की आले, लसूण, सफरचंद आणि मसूर डाळ निवडा. जड क्रीम, साखर आणि थंड डेअरी उत्पादने मर्यादित करा.",
+      kaphaHerbs: "तुळशी, शिकाकाई आणि मेथी टाळू खोलवर स्वच्छ करतात, जास्त तेल निर्मिती नियंत्रित करतात आणि कोंडा पूर्णपणे दूर करतात.",
     },
   },
 };

@@ -22,6 +22,7 @@ import { ProductDetailsModal } from "./components/ProductDetailsModal";
 import { GalleryLightbox } from "./components/GalleryLightbox";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { RoutineQuiz } from "./components/RoutineQuiz";
+import { OrderTracker } from "./components/OrderTracker";
 import { lazy, Suspense } from "react";
 
 const AdminDashboard = lazy(() =>
@@ -179,12 +180,17 @@ function SubPageHeader({ title, subtitle }: SubPageHeaderProps) {
             fontWeight: 750,
             fontSize: "clamp(32px, 5vw, 48px)",
             color: "#FFF8F0",
-            marginBottom: "12px",
+            marginBottom: "8px",
             letterSpacing: "-0.5px",
           }}
         >
           {title}
         </h1>
+        <div className="flex items-center justify-center gap-1.5 mb-6 text-white/30">
+          <div className="h-[1px] w-12 bg-current" />
+          <Leaf size={16} className="text-[#C8A96A]" />
+          <div className="h-[1px] w-12 bg-current" />
+        </div>
         {subtitle && (
           <p
             style={{
@@ -216,7 +222,8 @@ function SubPageHeader({ title, subtitle }: SubPageHeaderProps) {
 
 export default function App() {
   const [lang, setLang] = useState<"en" | "mr">("en");
-  const [currentPage, setCurrentPage] = useState<"home" | "about" | "products" | "quiz" | "events" | "reviews" | "contact" | "admin">("home");
+  const [currentPage, setCurrentPage] = useState<"home" | "about" | "products" | "quiz" | "events" | "reviews" | "contact" | "admin" | "tracking">("home");
+  const [activeOrderId, setActiveOrderId] = useState<string | null>(null);
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
   const [products, setProducts] = useState(() => {
     const migrationKey = "suaadi_catalog_cleaned_v2";
@@ -393,9 +400,10 @@ export default function App() {
     // Save order details to localStorage
     const savedOrders = localStorage.getItem("suaadi_orders");
     const currentOrders = savedOrders ? JSON.parse(savedOrders) : [];
+    const newOrderId = `ORD-${Date.now()}`;
     const newOrder = {
       ...orderDetails,
-      id: `ORD-${Date.now()}`,
+      id: newOrderId,
       date: new Date().toISOString().replace("T", " ").substring(0, 19),
       status: "Pending",
     };
@@ -412,10 +420,11 @@ export default function App() {
       origin: { y: 0.6 },
       colors: ["#4F7D1B", "#C8A96A", "#25D366", "#ffffff"],
     });
-    alert(lang === "en" 
-      ? "Thank you for your order! WhatsApp has been opened to finalize your details."
-      : "तुमच्या ऑर्डरसाठी धन्यवाद! तुमचे तपशील पूर्ण करण्यासाठी व्हाट्सएप सुरू केले आहे."
-    );
+
+    // Set tracking context and redirect directly
+    setActiveOrderId(newOrderId);
+    setCurrentPage("tracking");
+    window.scrollTo(0, 0);
   };
 
   const handleReviewAdded = (productId: number, newAverageRating: number, newReviewsCount: number) => {
@@ -611,6 +620,25 @@ export default function App() {
                 }
               />
               <ContactSection t={t} />
+            </>
+          )}
+
+          {currentPage === "tracking" && (
+            <>
+              <SubPageHeader
+                title={lang === "mr" ? "ऑर्डर ट्रॅकिंग" : t.tracking.title}
+                subtitle={
+                  lang === "mr"
+                    ? "तुमच्या खरेदीच्या ऑर्डरची सद्य स्थिती पहा"
+                    : t.tracking.subtitle
+                }
+              />
+              <OrderTracker
+                lang={lang}
+                t={t}
+                activeOrderId={activeOrderId}
+                onNavigateHome={() => handlePageChange("home")}
+              />
             </>
           )}
 

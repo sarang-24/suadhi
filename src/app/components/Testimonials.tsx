@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, Quote, Leaf } from "lucide-react";
 import { TranslationDict } from "../utils/translations";
 
 interface TestimonialsProps {
@@ -47,8 +47,15 @@ export function Testimonials({ t, isTeaser, onViewAllClick }: TestimonialsProps)
     <section
       id="reviews"
       ref={ref}
-      style={{ background: "#FFF8F0", padding: "100px 0" }}
+      style={{ background: "#FFF8F0", padding: "100px 0", position: "relative", overflow: "hidden" }}
     >
+      {/* Decorative leaf backgrounds */}
+      <div className="absolute top-10 left-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[45deg] hidden md:block">
+        <Leaf size={220} strokeWidth={0.5} />
+      </div>
+      <div className="absolute bottom-10 right-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[-15deg] hidden md:block">
+        <Leaf size={240} strokeWidth={0.5} />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -71,11 +78,16 @@ export function Testimonials({ t, isTeaser, onViewAllClick }: TestimonialsProps)
               fontWeight: 700,
               fontSize: "clamp(28px, 4vw, 44px)",
               color: "#2E5B1C",
-              marginBottom: "16px",
+              marginBottom: "8px",
             }}
           >
             {t.testimonials.title}
           </h2>
+          <div className="flex items-center justify-center gap-1.5 mb-6 text-[#4F7D1B]/30">
+            <div className="h-[1px] w-12 bg-current" />
+            <Leaf size={16} className="text-[#C8A96A]" />
+            <div className="h-[1px] w-12 bg-current" />
+          </div>
         </div>
 
         {/* Testimonial Slider */}
@@ -219,24 +231,46 @@ export function Testimonials({ t, isTeaser, onViewAllClick }: TestimonialsProps)
               <ChevronLeft size={20} />
             </button>
 
-            {/* Dots */}
-            <div className="flex gap-2">
-              {list.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  style={{
-                    width: i === current ? "24px" : "8px",
-                    height: "8px",
-                    borderRadius: "4px",
-                    background: i === current ? "#4F7D1B" : "#C8A96A",
-                    border: "none",
-                    cursor: "pointer",
-                    transition: "all 0.3s",
-                    opacity: i === current ? 1 : 0.4,
-                  }}
+            {/* Modern Progress Line & Page Counter */}
+            <div className="flex items-center gap-4 px-2">
+              {/* Progress Line */}
+              <div 
+                style={{ 
+                  width: "80px", 
+                  height: "3px", 
+                  backgroundColor: "rgba(79, 125, 27, 0.1)", 
+                  borderRadius: "2px", 
+                  overflow: "hidden", 
+                  position: "relative" 
+                }}
+              >
+                <div 
+                  style={{ 
+                    position: "absolute", 
+                    left: 0, 
+                    top: 0, 
+                    height: "100%", 
+                    width: `${((current + 1) / list.length) * 100}%`, 
+                    backgroundColor: "#4F7D1B",
+                    transition: "width 0.3s ease" 
+                  }} 
                 />
-              ))}
+              </div>
+              
+              {/* Page Fraction Counter */}
+              <div 
+                style={{
+                  fontFamily: "'Poppins', sans-serif",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  color: "#2E5B1C",
+                  letterSpacing: "1.5px",
+                  minWidth: "50px",
+                  textAlign: "center",
+                }}
+              >
+                {String(current + 1).padStart(2, '0')} <span style={{ color: '#C8A96A', fontWeight: 300 }}>/</span> {String(list.length).padStart(2, '0')}
+              </div>
             </div>
 
             <button

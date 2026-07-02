@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Leaf } from "lucide-react";
+import { Leaf, Sprout, Droplet, Flame, Wind, Sparkles } from "lucide-react";
 
 interface LoadingScreenProps {
   lang: "en" | "mr";
@@ -8,13 +8,65 @@ interface LoadingScreenProps {
 
 export function LoadingScreen({ lang }: LoadingScreenProps) {
   const [show, setShow] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    // Smoothly increment progress to 100% over 1300ms
+    const intervalTime = 20; // ms
+    const totalDuration = 1300; // ms
+    const steps = totalDuration / intervalTime;
+    const increment = 100 / steps;
+
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(timer);
+          return 100;
+        }
+        return prev + increment;
+      });
+    }, intervalTime);
+
+    // Fade out loader after 1650ms (allowing buffer to see 100% and final message)
+    const hideTimer = setTimeout(() => {
       setShow(false);
-    }, 1500);
-    return () => clearTimeout(timer);
+    }, 1650);
+
+    return () => {
+      clearInterval(timer);
+      clearTimeout(hideTimer);
+    };
   }, []);
+
+  // Dynamically change sub-texts based on loading milestones
+  const getLoaderText = () => {
+    if (progress < 25) {
+      return lang === "mr" 
+        ? "शुद्ध वनस्पती गोळा करत आहे..." 
+        : "Sourcing hand-picked herbs...";
+    } else if (progress < 50) {
+      return lang === "mr" 
+        ? "वात, पित्त, कफ संतुलित करत आहे..." 
+        : "Balancing Vata, Pitta, Kapha...";
+    } else if (progress < 75) {
+      return lang === "mr" 
+        ? "औषधी घटकांचे मिश्रण तयार करत आहे..." 
+        : "Blending botanical extracts...";
+    } else {
+      return lang === "mr" 
+        ? "तुमच्या आरोग्याचे पोषण करत आहे..." 
+        : "Nourishing your wellness...";
+    }
+  };
+
+  // Define floating elements representing Vata, Pitta, Kapha, and earth elements
+  const floatingElements = [
+    { icon: Wind, color: "#C8A96A", size: 36, x: "10%", y: "15%", delay: 0, label: lang === "mr" ? "वायु" : "Vata" },
+    { icon: Flame, color: "#D32F2F", size: 32, x: "85%", y: "12%", delay: 0.3, label: lang === "mr" ? "अग्नि" : "Pitta" },
+    { icon: Droplet, color: "#1B7D5A", size: 36, x: "8%", y: "75%", delay: 0.6, label: lang === "mr" ? "जल" : "Kapha" },
+    { icon: Sprout, color: "#4F7D1B", size: 38, x: "88%", y: "72%", delay: 0.1, label: lang === "mr" ? "पृथ्वी" : "Earth" },
+    { icon: Sparkles, color: "#C8A96A", size: 30, x: "78%", y: "42%", delay: 0.4, label: lang === "mr" ? "आकाश" : "Ether" },
+  ];
 
   return (
     <AnimatePresence>
@@ -22,93 +74,171 @@ export function LoadingScreen({ lang }: LoadingScreenProps) {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className="fixed inset-0 w-screen h-screen flex flex-col items-center justify-center z-[99999]"
           style={{
-            position: "fixed",
-            inset: 0,
-            background: "#FFF8F0",
-            zIndex: 9999,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            fontFamily: "'Poppins', sans-serif",
+            background: "linear-gradient(135deg, #f4f8f0 0%, #FFF8F0 50%, #fcf7eb 100%)",
+            fontFamily: "'Poppins', sans-serif"
           }}
         >
-          {/* Decorative background gradients */}
-          <div
-            style={{
-              position: "absolute",
-              top: "-10%",
-              left: "-10%",
-              width: "50%",
-              height: "50%",
-              background: "radial-gradient(circle, rgba(79,125,27,0.05) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              bottom: "-10%",
-              right: "-10%",
-              width: "50%",
-              height: "50%",
-              background: "radial-gradient(circle, rgba(200,169,106,0.05) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
+          {/* Subtle floating elemental scene in background */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
+            {floatingElements.map((el, i) => {
+              const ElementIcon = el.icon;
+              return (
+                <motion.div
+                  key={i}
+                  animate={{ 
+                    y: [0, -16, 0],
+                    rotate: [0, 8, -8, 0],
+                    opacity: [0.08, 0.15, 0.08]
+                  }}
+                  transition={{
+                    duration: 4.5 + i * 0.8,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: el.delay,
+                  }}
+                  style={{
+                    position: "absolute",
+                    left: el.x,
+                    top: el.y,
+                    color: el.color,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "4px",
+                  }}
+                >
+                  <ElementIcon size={el.size} strokeWidth={0.8} />
+                  <span style={{ fontSize: "9px", opacity: 0.6, fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase" }}>
+                    {el.label}
+                  </span>
+                </motion.div>
+              );
+            })}
 
-          {/* Centered Logo & Loader */}
-          <div className="flex flex-col items-center text-center px-6 relative">
-            {/* Pulsing Leaf Icon */}
+            {/* Custom glowing green/gold ambient aura orbs */}
             <motion.div
-              animate={{
-                scale: [1, 1.1, 1],
-                rotate: [0, 5, -5, 0],
+              animate={{ 
+                scale: [1, 1.25, 0.95, 1.15, 1],
+                x: [0, 40, -30, 20, 0],
+                y: [0, -50, 30, -20, 0]
               }}
               transition={{
-                duration: 2.2,
+                duration: 14,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              style={{
+                position: "absolute",
+                top: "5%",
+                left: "15%",
+                width: "450px",
+                height: "450px",
+                borderRadius: "50%",
+                background: "radial-gradient(circle, rgba(79,125,27,0.18) 0%, rgba(46,91,28,0.04) 50%, transparent 75%)",
+                filter: "blur(40px)",
+              }}
+            />
+            <motion.div
+              animate={{ 
+                scale: [1, 0.9, 1.2, 1, 0.95],
+                x: [0, -30, 40, -10, 0],
+                y: [0, 40, -40, 20, 0]
+              }}
+              transition={{
+                duration: 18,
                 repeat: Infinity,
                 ease: "easeInOut",
+                delay: 2
               }}
               style={{
-                width: "80px",
-                height: "80px",
+                position: "absolute",
+                bottom: "5%",
+                right: "10%",
+                width: "500px",
+                height: "500px",
                 borderRadius: "50%",
-                background: "rgba(79,125,27,0.08)",
-                border: "1px solid rgba(79,125,27,0.15)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#4F7D1B",
-                marginBottom: "24px",
-                boxShadow: "0 8px 32px rgba(79,125,27,0.05)",
+                background: "radial-gradient(circle, rgba(200,169,106,0.15) 0%, rgba(79,125,27,0.08) 50%, transparent 75%)",
+                filter: "blur(55px)",
               }}
-            >
-              <Leaf size={38} strokeWidth={1.5} />
-            </motion.div>
+            />
+          </div>
 
-            {/* Brand Typography */}
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
+          {/* Centered Mandala & Brand Details */}
+          <div className="flex flex-col items-center text-center px-6 relative z-10">
+            
+            {/* Spinning Mandala Ring Wrapper */}
+            <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
+              
+              {/* Outer Mandala Dashed Ring */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: "50%",
+                  border: "1.5px dashed rgba(79, 125, 27, 0.25)",
+                }}
+              />
+              
+              {/* Inner Mandala Solid Ring */}
+              <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                style={{
+                  position: "absolute",
+                  inset: "8px",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(200, 169, 106, 0.2)",
+                }}
+              />
+
+              {/* Pulsing Core Leaf Button */}
+              <motion.div
+                animate={{
+                  scale: [1, 1.06, 1],
+                }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  width: "72px",
+                  height: "72px",
+                  borderRadius: "50%",
+                  background: "rgba(79,125,27,0.06)",
+                  border: "1px solid rgba(79,125,27,0.12)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#4F7D1B",
+                  boxShadow: "0 8px 24px rgba(79,125,27,0.04)",
+                  zIndex: 2,
+                }}
+              >
+                <Leaf size={32} strokeWidth={1.5} />
+              </motion.div>
+            </div>
+
+            {/* Brand Title */}
+            <h1
               style={{
                 color: "#2E5B1C",
-                fontSize: "32px",
+                fontSize: "34px",
                 fontWeight: 700,
                 letterSpacing: "-0.5px",
                 lineHeight: 1.2,
+                margin: 0,
               }}
             >
               SuAadi
-            </motion.h1>
+            </h1>
             
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
+            <p
               style={{
                 color: "#C8A96A",
                 fontSize: "11px",
@@ -116,57 +246,88 @@ export function LoadingScreen({ lang }: LoadingScreenProps) {
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 marginTop: "4px",
-                marginBottom: "32px",
+                marginBottom: "24px",
               }}
             >
               {lang === "mr" ? "हर्बल डिलाइट्स" : "Herbal Delights"}
-            </motion.p>
+            </p>
 
-            {/* Premium Progress Bar */}
+            {/* Ancient Sanskrit Mantra Accent */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.35 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              style={{
+                fontSize: "14px",
+                letterSpacing: "4px",
+                color: "#2E5B1C",
+                marginBottom: "28px",
+                fontWeight: 600,
+                fontStyle: "italic",
+              }}
+              className="font-serif select-none"
+            >
+              स्वस्थस्य स्वास्थ्य रक्षणम्
+            </motion.div>
+
+            {/* Progress Bar Container */}
             <div
               style={{
-                width: "160px",
-                height: "3px",
+                width: "180px",
+                height: "4px",
                 background: "rgba(79,125,27,0.1)",
                 borderRadius: "10px",
                 overflow: "hidden",
                 position: "relative",
+                marginBottom: "10px",
               }}
             >
-              <motion.div
-                initial={{ left: "-100%" }}
-                animate={{ left: "100%" }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+              <div
                 style={{
                   position: "absolute",
                   top: 0,
+                  left: 0,
                   bottom: 0,
-                  width: "50%",
-                  background: "linear-gradient(90deg, transparent, #4F7D1B, transparent)",
+                  width: `${progress}%`,
+                  background: "linear-gradient(90deg, #4F7D1B, #2E5B1C)",
                   borderRadius: "10px",
+                  transition: "width 0.05s linear",
                 }}
               />
             </div>
 
-            {/* Loader Text */}
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "11px",
-                color: "#555",
-                marginTop: "16px",
-                letterSpacing: "1px",
+            {/* Percent Text */}
+            <div 
+              style={{ 
+                fontFamily: "'Poppins', sans-serif",
+                fontSize: "12px", 
+                fontWeight: 600, 
+                color: "#4F7D1B", 
+                marginBottom: "20px" 
               }}
             >
-              {lang === "mr" ? "आयुर्वेदाचे सार लोड होत आहे..." : "Nourishing your experience..."}
-            </motion.span>
+              {Math.min(100, Math.round(progress))}%
+            </div>
+
+            {/* Dynamic Step Text */}
+            <div style={{ minHeight: "20px" }}>
+              <motion.span
+                key={getLoaderText()}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 0.7, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "11.5px",
+                  color: "#555",
+                  letterSpacing: "0.5px",
+                  fontWeight: 500,
+                }}
+              >
+                {getLoaderText()}
+              </motion.span>
+            </div>
           </div>
         </motion.div>
       )}

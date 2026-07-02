@@ -80,20 +80,16 @@ export function VideoShowcase({ lang, t }: VideoShowcaseProps) {
               fontSize: "clamp(28px, 4vw, 42px)",
               color: "#2E5B1C",
               lineHeight: 1.2,
-              marginBottom: "16px",
+              marginBottom: "8px",
             }}
           >
             {t.videos.title}
           </h2>
-          <div
-            style={{
-              width: "60px",
-              height: "4px",
-              background: "linear-gradient(135deg, #C8A96A, #A9745B)",
-              borderRadius: "2px",
-              margin: "0 auto",
-            }}
-          />
+          <div className="flex items-center justify-center gap-1.5 mb-6 text-[#4F7D1B]/30">
+            <div className="h-[1px] w-12 bg-current" />
+            <Leaf size={16} className="text-[#C8A96A]" />
+            <div className="h-[1px] w-12 bg-current" />
+          </div>
         </div>
 
         {/* Video Grid */}

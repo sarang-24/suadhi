@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Star, MessageCircle, Eye, ShoppingCart } from "lucide-react";
+import { Star, MessageCircle, Eye, ShoppingCart, Search, X, Leaf } from "lucide-react";
 
 interface Product {
   id: number;
@@ -18,6 +18,7 @@ interface Product {
   badgeColor: string;
   img: string;
   category: "hair" | "skin";
+  ingredients?: string[];
 }
 
 interface FeaturedProductsProps {
@@ -32,6 +33,8 @@ interface FeaturedProductsProps {
 export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTeaser, onViewAllClick }: FeaturedProductsProps) {
   const [visible, setVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState<"all" | "hair" | "skin">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<"default" | "priceAsc" | "priceDesc" | "rating">("default");
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,18 +46,47 @@ export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTe
     return () => observer.disconnect();
   }, []);
 
-  const displayedProducts = isTeaser
+  // Filter products by Teaser or Category first
+  let intermediate = isTeaser
     ? products.filter((p) => [1, 2, 5].includes(p.id))
     : (activeCategory === "all"
         ? products
         : products.filter((p) => p.category === activeCategory));
 
+  // Search filter (name, tagline, description, ingredients)
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase();
+    intermediate = intermediate.filter(p => 
+      p.name.toLowerCase().includes(q) || 
+      p.tagline.toLowerCase().includes(q) || 
+      p.desc.toLowerCase().includes(q) ||
+      (p.ingredients && p.ingredients.some(ing => ing.toLowerCase().includes(q)))
+    );
+  }
+
+  // Sorting
+  const displayedProducts = [...intermediate].sort((a, b) => {
+    const priceA = parseInt(a.price.replace(/[^\d]/g, ""));
+    const priceB = parseInt(b.price.replace(/[^\d]/g, ""));
+    if (sortBy === "priceAsc") return priceA - priceB;
+    if (sortBy === "priceDesc") return priceB - priceA;
+    if (sortBy === "rating") return b.rating - a.rating;
+    return 0;
+  });
+
   return (
     <section
       id="products"
       ref={ref}
-      style={{ background: "#FFF8F0", padding: "100px 0" }}
+      style={{ background: "#FFF8F0", padding: "100px 0", position: "relative", overflow: "hidden" }}
     >
+      {/* Decorative leaf backgrounds */}
+      <div className="absolute top-10 left-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[15deg] hidden md:block">
+        <Leaf size={240} strokeWidth={0.5} />
+      </div>
+      <div className="absolute bottom-20 right-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[-30deg] hidden md:block">
+        <Leaf size={220} strokeWidth={0.5} />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -77,11 +109,16 @@ export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTe
               fontWeight: 700,
               fontSize: "clamp(28px, 4vw, 44px)",
               color: "#2E5B1C",
-              marginBottom: "16px",
+              marginBottom: "8px",
             }}
           >
             {t.products.title}
           </h2>
+          <div className="flex items-center justify-center gap-1.5 mb-6 text-[#4F7D1B]/30">
+            <div className="h-[1px] w-12 bg-current" />
+            <Leaf size={16} className="text-[#C8A96A]" />
+            <div className="h-[1px] w-12 bg-current" />
+          </div>
           <p
             style={{
               fontFamily: "'Inter', sans-serif",
@@ -96,44 +133,155 @@ export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTe
           </p>
         </div>
 
-        {/* Category Filters */}
+        {/* Category, Search & Sort Filters */}
         {!isTeaser && (
-          <div className="flex justify-center items-center gap-3 mb-12 flex-wrap">
-            {(["all", "hair", "skin"] as const).map((cat) => {
-              const isActive = activeCategory === cat;
-              const label = t.products.categories[cat];
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
+          <div className="max-w-4xl mx-auto mb-12 space-y-6">
+            {/* Search Bar & Sorting in one row */}
+            <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center">
+              {/* Search input */}
+              <div className="relative flex-1">
+                <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#4F7D1B]/60">
+                  <Search size={18} />
+                </span>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.search.placeholder}
                   style={{
+                    width: "100%",
+                    background: "rgba(255,255,255,0.85)",
+                    border: "1px solid rgba(79,125,27,0.15)",
+                    borderRadius: "16px",
+                    padding: "12px 16px 12px 42px",
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "14px",
+                    color: "#333",
+                    outline: "none",
+                    transition: "all 0.2s",
+                    boxShadow: "0 2px 12px rgba(79,125,27,0.03)",
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = "#4F7D1B";
+                    e.target.style.boxShadow = "0 0 0 3px rgba(79,125,27,0.1)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = "rgba(79,125,27,0.15)";
+                    e.target.style.boxShadow = "0 2px 12px rgba(79,125,27,0.03)";
+                  }}
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-stone-400 hover:text-[#4F7D1B] cursor-pointer"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+
+              {/* Sorting Filter */}
+              <div className="flex items-center gap-3 w-full md:w-auto">
+                <span className="text-xs font-bold text-[#2E5B1C] whitespace-nowrap uppercase tracking-wider font-serif">
+                  {t.search.sortBy}:
+                </span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  style={{
+                    flex: 1,
+                    background: "#ffffff",
+                    border: "1px solid rgba(79,125,27,0.15)",
+                    borderRadius: "14px",
+                    padding: "11px 16px",
                     fontFamily: "'Poppins', sans-serif",
                     fontSize: "13px",
+                    color: "#2E5B1C",
                     fontWeight: 600,
-                    padding: "10px 24px",
-                    borderRadius: "50px",
-                    border: isActive ? "1px solid #4F7D1B" : "1px solid rgba(79,125,27,0.15)",
-                    background: isActive ? "linear-gradient(135deg, #4F7D1B, #2E5B1C)" : "#fff",
-                    color: isActive ? "#fff" : "#4F7D1B",
-                    boxShadow: isActive ? "0 8px 24px rgba(79,125,27,0.2)" : "0 4px 12px rgba(0,0,0,0.02)",
-                    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    outline: "none",
                     cursor: "pointer",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.02)",
+                    minWidth: "180px",
                   }}
-                  className="hover:scale-105"
                 >
-                  {label}
-                </button>
-              );
-            })}
+                  <option value="default">{t.lang === "mr" ? "डीफॉल्ट क्रम" : "Default Order"}</option>
+                  <option value="priceAsc">{t.search.priceLowHigh}</option>
+                  <option value="priceDesc">{t.search.priceHighLow}</option>
+                  <option value="rating">{t.search.rating}</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Category Buttons Row */}
+            <div className="flex justify-center items-center gap-2.5 flex-wrap">
+              {(["all", "hair", "skin"] as const).map((cat) => {
+                const isActive = activeCategory === cat;
+                const label = t.products.categories[cat];
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    style={{
+                      fontFamily: "'Poppins', sans-serif",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                      padding: "8px 22px",
+                      borderRadius: "50px",
+                      border: isActive ? "1px solid #4F7D1B" : "1px solid rgba(79,125,27,0.12)",
+                      background: isActive ? "linear-gradient(135deg, #4F7D1B, #2E5B1C)" : "#fff",
+                      color: isActive ? "#fff" : "#4F7D1B",
+                      boxShadow: isActive ? "0 8px 20px rgba(79,125,27,0.18)" : "0 4px 10px rgba(0,0,0,0.01)",
+                      transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                      cursor: "pointer",
+                    }}
+                    className="hover:scale-105"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!isTeaser && displayedProducts.length === 0 && (
+          <div className="text-center py-16 bg-white/50 backdrop-blur-sm rounded-3xl border border-[#4F7D1B]/10 max-w-md mx-auto p-8 shadow-sm flex flex-col items-center">
+            <div className="text-[#C8A96A] mb-4">
+              <Search size={44} strokeWidth={1.5} />
+            </div>
+            <p className="font-serif font-bold text-base text-[#2E5B1C] mb-2">{t.search.noResults}</p>
+            <button
+              onClick={() => {
+                setSearchQuery("");
+                setActiveCategory("all");
+                setSortBy("default");
+              }}
+              style={{
+                background: "linear-gradient(135deg, #4F7D1B, #2E5B1C)",
+                color: "#fff",
+                fontFamily: "'Poppins', sans-serif",
+                fontSize: "12px",
+                fontWeight: 600,
+                padding: "8px 20px",
+                borderRadius: "50px",
+                border: "none",
+                cursor: "pointer",
+                marginTop: "8px",
+              }}
+            >
+              {t.lang === "mr" ? "शोध साफ करा" : "Clear Search"}
+            </button>
           </div>
         )}
 
         {/* Products grid */}
-        <div className={isTeaser 
-          ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto" 
-          : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
-        }>
-          {displayedProducts.map((product, i) => (
+        {displayedProducts.length > 0 && (
+          <div className={isTeaser 
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto" 
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
+          }>
+            {displayedProducts.map((product, i) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 30 }}
@@ -359,7 +507,9 @@ export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTe
             </motion.div>
           ))}
         </div>
+        )}
 
+        {/* isTeaser check */}
         {isTeaser && (
           <div className="text-center mt-16">
             <button
