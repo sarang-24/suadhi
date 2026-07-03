@@ -23,39 +23,13 @@ export function VideoShowcase({ lang, t }: VideoShowcaseProps) {
     <section
       id="videos"
       style={{
-        background: "#FFF8F0",
+        background: "#F5F8F2",
         padding: "100px 0",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* Decorative Background Elements */}
-      <div
-        style={{
-          position: "absolute",
-          top: "15%",
-          left: "-5%",
-          opacity: 0.05,
-          color: "#4F7D1B",
-          pointerEvents: "none",
-          transform: "rotate(-15deg)",
-        }}
-      >
-        <Leaf size={200} strokeWidth={1} />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          bottom: "10%",
-          right: "-5%",
-          opacity: 0.05,
-          color: "#C8A96A",
-          pointerEvents: "none",
-          transform: "rotate(30deg)",
-        }}
-      >
-        <Leaf size={180} strokeWidth={1} />
-      </div>
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -94,7 +68,7 @@ export function VideoShowcase({ lang, t }: VideoShowcaseProps) {
 
         {/* Video Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Card 1: SuAadi Herbal Hair Oil (Language Dynamic) */}
+          {/* Card 1: Suaadi Herbal Hair Oil (Language Dynamic) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

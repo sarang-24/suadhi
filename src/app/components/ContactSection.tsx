@@ -129,15 +129,9 @@ export function ContactSection({ t }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      style={{ background: "#FFF8F0", padding: "100px 0", position: "relative", overflow: "hidden" }}
+      style={{ background: "#F5F8F2", padding: "100px 0", position: "relative", overflow: "hidden" }}
     >
-      {/* Decorative leaf backgrounds */}
-      <div className="absolute top-10 right-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[35deg] hidden md:block">
-        <Leaf size={220} strokeWidth={0.5} />
-      </div>
-      <div className="absolute bottom-10 left-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[-20deg] hidden md:block">
-        <Leaf size={200} strokeWidth={0.5} />
-      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -203,7 +197,7 @@ export function ContactSection({ t }: ContactSectionProps) {
                     marginBottom: "4px",
                   }}
                 >
-                  {t.lang === "mr" ? "सुआदि हर्बल डिलाइट्स" : "SuAadi Herbal Delights"}
+                  {t.lang === "mr" ? "सुआदि हर्बल डिलाइट्स" : "Suaadi Herbal Delights"}
                 </div>
                 <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#666" }}>
                   {t.lang === "mr" ? "महाराष्ट्र, भारत" : "Maharashtra, India"}

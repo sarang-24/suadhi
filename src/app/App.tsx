@@ -137,7 +137,9 @@ function SubPageHeader({ title, subtitle }: SubPageHeaderProps) {
   return (
     <div
       style={{
-        background: "linear-gradient(135deg, #2E5B1C 0%, #152F0D 100%)",
+        background: "linear-gradient(135deg, rgba(46,91,28,0.92) 0%, rgba(21,47,13,0.95) 100%), url('/images/herbal_bg.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
         color: "#fff",
         padding: "120px 0 80px 0",
         position: "relative",
@@ -446,7 +448,7 @@ export default function App() {
     <div
       style={{
         fontFamily: "'Inter', sans-serif",
-        background: "#FFF8F0",
+        background: "#F5F8F2",
         overflowX: "hidden",
       }}
     >
@@ -503,7 +505,7 @@ export default function App() {
                 subtitle={
                   lang === "mr"
                     ? "सुआदि हर्बल डिलाइट्सची आयुर्वेदिक वारसा आणि कथा"
-                    : "The Ayurvedic heritage and story of SuAadi Herbal Delights"
+                    : "The Ayurvedic heritage and story of Suaadi Herbal Delights"
                 }
               />
               <AboutSection
@@ -602,7 +604,7 @@ export default function App() {
                 subtitle={
                   lang === "mr"
                     ? "सुआदि हर्बल उत्पादनांविषयी आमच्या ग्राहकांचे मत"
-                    : "What our customers say about SuAadi Herbal products"
+                    : "What our customers say about Suaadi Herbal products"
                 }
               />
               <Testimonials t={t} isTeaser={false} />

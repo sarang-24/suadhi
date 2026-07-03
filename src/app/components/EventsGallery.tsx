@@ -50,11 +50,11 @@ export const galleryItems = [
   },
   {
     id: 6,
-    titleEn: "SuAadi Herbal Delights Wreath",
+    titleEn: "Suaadi Herbal Delights Wreath",
     titleMr: "सुआदि हर्बल डिलाइट्स लोगो",
     tagEn: "Branding",
     tagMr: "ब्रँडिंग",
-    img: "/images/main_screen.jpg",
+    img: "/images/ayurveda_composition.png",
     h: "300px",
   },
 ];

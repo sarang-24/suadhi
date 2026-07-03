@@ -109,7 +109,9 @@ export function TrustSection({ t, lang }: TrustSectionProps) {
       id="stats"
       ref={ref}
       style={{
-        background: "linear-gradient(135deg, #2E5B1C 0%, #4F7D1B 50%, #A9745B 100%)",
+        background: "linear-gradient(135deg, rgba(21,47,13,0.91) 0%, rgba(46,91,28,0.85) 100%), url('/images/herbal_bg.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
         padding: "80px 0",
         position: "relative",
         overflow: "hidden",

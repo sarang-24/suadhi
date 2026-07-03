@@ -65,9 +65,9 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
     <nav
       style={{
         fontFamily: "'Poppins', sans-serif",
-        backgroundColor: scrolled ? "rgba(255,248,240,0.92)" : "transparent",
+        backgroundColor: scrolled ? "rgba(245,248,242,0.95)" : "transparent",
         backdropFilter: scrolled ? "blur(16px)" : "none",
-        boxShadow: scrolled ? "0 2px 24px rgba(79,125,27,0.08)" : "none",
+        boxShadow: scrolled ? "0 4px 24px rgba(79,125,27,0.12)" : "none",
         transition: "all 0.3s ease",
       }}
       className="fixed top-0 left-0 right-0 z-50"
@@ -77,21 +77,34 @@ export function Navbar({ cartCount, onCartClick, lang, onLangChange, t, currentP
           {/* Logo */}
           <button
             onClick={() => handleNavClick("home")}
-            className="flex items-center gap-2 group cursor-pointer"
+            className="flex flex-col items-start justify-center group cursor-pointer"
+            style={{ height: "48px" }}
           >
+            <img
+              src="/images/logo_cropped.png"
+              alt="Suaadi"
+              style={{
+                height: "32px",
+                width: "auto",
+                objectFit: "contain",
+                filter: useDarkTheme ? "brightness(0) invert(1)" : "none",
+                transition: "all 0.3s ease",
+              }}
+              className="group-hover:scale-105"
+            />
             <div
-              style={{ background: "linear-gradient(135deg, #4F7D1B, #C8A96A)" }}
-              className="w-10 h-10 rounded-full flex items-center justify-center shadow-md text-white"
+              style={{
+                color: "#C8A96A",
+                fontSize: "8px",
+                fontWeight: 600,
+                letterSpacing: "1.8px",
+                textTransform: "uppercase",
+                marginTop: "1px",
+                paddingLeft: "3px",
+                opacity: 0.9,
+              }}
             >
-              <Leaf size={18} strokeWidth={2.5} />
-            </div>
-            <div className="leading-tight text-left">
-              <div style={{ color: useDarkTheme ? "#FFF8F0" : "#2E5B1C", fontSize: "16px", fontWeight: 700, letterSpacing: "-0.3px", transition: "color 0.3s" }}>
-                SuAadi
-              </div>
-              <div style={{ color: "#C8A96A", fontSize: "9px", fontWeight: 500, letterSpacing: "2px", textTransform: "uppercase" }}>
-                {lang === "en" ? "Herbal Delights" : "हर्बल डिलाइट्स"}
-              </div>
+              {lang === "en" ? "Herbal Delights" : "हर्बल डिलाइट्स"}
             </div>
           </button>
 

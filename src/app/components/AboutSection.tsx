@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Leaf, Heart, Award } from "lucide-react";
+import { ArrowRight, Leaf, Heart, Award, Trees, Sprout } from "lucide-react";
 
 interface AboutSectionProps {
   t: any;
@@ -33,8 +33,9 @@ export function AboutSection({ t, isTeaser, onCtaClick }: AboutSectionProps) {
     <section
       id="about"
       ref={ref}
-      style={{ background: "#FFF8F0", padding: "100px 0" }}
+      style={{ background: "#EAF2E5", padding: "100px 0", position: "relative", overflow: "hidden" }}
     >
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}
@@ -66,8 +67,8 @@ export function AboutSection({ t, isTeaser, onCtaClick }: AboutSectionProps) {
               }}
             >
               <img
-                src="/images/main_screen.jpg"
-                alt="SuAadi Herbal natural skincare products"
+                src="/images/ayurveda_composition.png"
+                alt="Suaadi Herbal natural skincare products"
                 style={{ width: "100%", height: "500px", objectFit: "cover", display: "block" }}
               />
             </div>

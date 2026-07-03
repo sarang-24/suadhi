@@ -95,7 +95,7 @@ ${itemSummary}
 -----------------------------------
 कृपया माझी ऑर्डर निश्चित करा. धन्यवाद!`;
     } else {
-      message = `*New Order from SuAadi*
+      message = `*New Order from Suaadi*
 -----------------------------------
 ${itemSummary}
 -----------------------------------

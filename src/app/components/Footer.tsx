@@ -41,7 +41,9 @@ export function Footer({ t, onPageChange }: FooterProps) {
   return (
     <footer
       style={{
-        background: "linear-gradient(180deg, #2E5B1C 0%, #152F0D 100%)",
+        background: "linear-gradient(180deg, rgba(46,91,28,0.95) 0%, rgba(21,47,13,0.98) 100%), url('/images/herbal_bg.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
         color: "#fff",
         paddingTop: "80px",
       }}
@@ -50,28 +52,29 @@ export function Footer({ t, onPageChange }: FooterProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-16">
           {/* About column */}
           <div>
-            <div className="flex items-center gap-2 mb-6">
+            <div className="flex flex-col items-start justify-center gap-1 mb-6">
+              <img
+                src="/images/logo_cropped.png"
+                alt="Suaadi"
+                style={{
+                  height: "32px",
+                  width: "auto",
+                  objectFit: "contain",
+                  filter: "brightness(0) invert(1)",
+                }}
+              />
               <div
                 style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "50%",
-                  background: "rgba(255,255,255,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  fontFamily: "'Poppins', sans-serif",
+                  fontSize: "8px",
                   color: "#C8A96A",
+                  letterSpacing: "1.8px",
+                  textTransform: "uppercase",
+                  marginTop: "1px",
+                  paddingLeft: "3px",
                 }}
               >
-                <Leaf size={18} strokeWidth={2.5} />
-              </div>
-              <div>
-                <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: "16px" }}>
-                  {t.lang === "mr" ? "सुआदि" : "SuAadi"}
-                </div>
-                <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: "9px", color: "#C8A96A", letterSpacing: "2px", textTransform: "uppercase" }}>
-                  Herbal Delights
-                </div>
+                Herbal Delights
               </div>
             </div>
             <p
@@ -342,7 +345,7 @@ export function Footer({ t, onPageChange }: FooterProps) {
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.45)", textAlign: "center" }}>
             {t.lang === "mr"
               ? `© ${new Date().getFullYear()} सुआदि हर्बल डिलाइट्स. सर्व हक्क सुरक्षित. निसर्गप्रेमींसाठी काळजीपूर्वक निर्मित.`
-              : `© ${new Date().getFullYear()} SuAadi Herbal Delights. All rights reserved. Crafted with care for nature lovers.`}
+              : `© ${new Date().getFullYear()} Suaadi Herbal Delights. All rights reserved. Crafted with care for nature lovers.`}
           </p>
           <div style={{ display: "flex", gap: "16px" }}>
             {[

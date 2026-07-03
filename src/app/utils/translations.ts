@@ -225,7 +225,7 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
     },
     benefits: {
       tagline: "Our Promise",
-      title: "Why SuAadi is Good for You",
+      title: "Why Suaadi is Good for You",
       items: [
         "Helps Reduce Hair Fall & Strengthens Roots*",
         "Enriched with Natural & Ayurvedic Herbs",
@@ -318,12 +318,12 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
     about: {
       tagline: "Our Story",
       title: "Nature's Care, Your Everyday Delight",
-      desc: "SuAadi Herbal Delights creates handcrafted Ayurvedic skincare and haircare products using carefully selected natural herbs. Our mission is to provide safe, gentle, and effective personal care solutions inspired by the wisdom of Ayurveda and the goodness of nature.",
+      desc: "Suaadi Herbal Delights creates handcrafted Ayurvedic skincare and haircare products using carefully selected natural herbs. Our mission is to provide safe, gentle, and effective personal care solutions inspired by the wisdom of Ayurveda and the goodness of nature.",
       readMore: "Read Our Story",
     },
     whyUs: {
       tagline: "Why Choose Us",
-      title: "The SuAadi Difference",
+      title: "The Suaadi Difference",
       list: [
         { title: "100% Herbal Ingredients", desc: "Crafted strictly with pure herbal extracts and cold-pressed botanical oils." },
         { title: "Quality Tested", desc: "Every batch is rigorously tested to ensure absolute safety, purity, and effectiveness." },
@@ -536,7 +536,7 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
         {
                 "name": "Priya Agarwal",
                 "date": "01.02.2026",
-                "comment": "SuAadi Herbal Shampoo is amazing. Hair fall has stopped and my hair feels soft, nourished, and healthy.",
+                "comment": "Suaadi Herbal Shampoo is amazing. Hair fall has stopped and my hair feels soft, nourished, and healthy.",
                 "location": "Jaipur, Rajasthan",
                 "role": "Verified Buyer"
         }
@@ -571,7 +571,7 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       send: "Send Message",
       success: "Message Sent!",
       successSub: "We'll get back to you within 24 hours.",
-      addressLines: ["SuAadi Herbal Delights", "Maharashtra, India"],
+      addressLines: ["Suaadi Herbal Delights", "Maharashtra, India"],
       hoursLines: ["Mon – Sat: 9:00 AM – 7:00 PM", "Sunday: 10:00 AM – 4:00 PM"],
     },
     cart: {
@@ -609,12 +609,12 @@ export const translations: Record<"en" | "mr", TranslationDict> = {
       commentLabel: "Your Experience",
       submitReview: "Submit Review",
       noReviews: "Be the first to review this product!",
-      brandOrigin: "SuAadi Herbal Delights • Maharashtra",
+      brandOrigin: "Suaadi Herbal Delights • Maharashtra",
     },
     videos: {
       tagline: "See the Purity in Action",
       title: "Watch Our Story & Products",
-      oilTitle: "SuAadi Herbal Hair Oil Journey",
+      oilTitle: "Suaadi Herbal Hair Oil Journey",
       oilDesc: "Discover how we prepare our traditional, organic Bhringraj & Amla infused hair oil. Formulated to reduce hair fall and strengthen hair roots naturally.",
       oilBadge: "Traditional Prep",
       rangeTitle: "Our Complete Herbal Care Range",

@@ -347,14 +347,8 @@ export function RoutineQuiz({
   const recommendation = step === "results" ? getRecommendation() : null;
 
   return (
-    <div className="min-h-[85vh] py-16 px-4 bg-[#FFF8F0] relative overflow-hidden flex flex-col items-center justify-start gap-8">
-      {/* Decorative leaf backgrounds */}
-      <div className="absolute top-10 right-[-5%] opacity-5 text-[#4F7D1B] pointer-events-none rotate-[45deg]">
-        <Leaf size={240} strokeWidth={0.5} />
-      </div>
-      <div className="absolute bottom-10 left-[-5%] opacity-5 text-[#4F7D1B] pointer-events-none rotate-[-30deg]">
-        <Leaf size={200} strokeWidth={0.5} />
-      </div>
+    <div className="min-h-[85vh] py-16 px-4 bg-[#F5F8F2] relative overflow-hidden flex flex-col items-center justify-start gap-8">
+
 
       <div className="max-w-3xl w-full relative z-10">
         <AnimatePresence mode="wait">
@@ -380,11 +374,11 @@ export function RoutineQuiz({
               </p>
 
               <div className="grid grid-cols-2 gap-4 max-w-md mx-auto mb-10 text-left">
-                <div className="flex items-center gap-2.5 bg-[#FFF8F0] p-3 rounded-2xl border border-[#4F7D1B]/10">
+                <div className="flex items-center gap-2.5 bg-[#EAF2E5] p-3 rounded-2xl border border-[#4F7D1B]/10">
                   <ShieldCheck size={18} className="text-[#4F7D1B]" />
                   <span className="text-xs font-semibold text-[#2E5B1C]">{lang === "mr" ? "१००% नैसर्गिक साहित्य" : "100% Herbal Recipe"}</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#FFF8F0] p-3 rounded-2xl border border-[#4F7D1B]/10">
+                <div className="flex items-center gap-2.5 bg-[#EAF2E5] p-3 rounded-2xl border border-[#4F7D1B]/10">
                   <Heart size={18} className="text-[#4F7D1B]" />
                   <span className="text-xs font-semibold text-[#2E5B1C]">{lang === "mr" ? "केमिकल-मुक्त काळजी" : "Chemical-Free"}</span>
                 </div>

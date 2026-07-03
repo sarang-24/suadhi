@@ -130,7 +130,7 @@ const adminTranslations = {
     localSandboxDesc: "This interface interacts directly with the browser's `localStorage` state, simulating a database layer. Use the controls below to clean or seed mock customer orders and enquiries for testing.",
     seedMockBtn: "Seed Mock Database",
     resetSandboxBtn: "Reset Sandbox Data",
-    footerText: "SuAadi Ayurvedic Store Manager Sandbox Console • Built with and Lucide-React",
+    footerText: "Suaadi Ayurvedic Store Manager Sandbox Console • Built with and Lucide-React",
     alertFillFields: "Please fill in all required fields.",
     alertProductAdded: "New product added to catalog successfully!",
     alertConfirmDeleteProd: "Are you sure you want to delete this product from the storefront catalog?",
@@ -312,7 +312,7 @@ const availableImages = [
   { path: "/images/body_wash_details.jpg", label: "Herbal Body Wash" },
   { path: "/images/hair_oil_details.jpg", label: "Herbal Hair Oil" },
   { path: "/images/all_products.jpg", label: "Full Lineup Tabletop" },
-  { path: "/images/main_screen.jpg", label: "Wellness Tray Logo" },
+  { path: "/images/ayurveda_composition.png", label: "Ayurvedic Tray Composition" },
 ];
 
 export function AdminDashboard({ onLogout, lang = "en" }: AdminDashboardProps) {

@@ -11,10 +11,10 @@ interface BenefitsSectionProps {
 const localizedContent = {
   en: {
     tagline: "Best For You",
-    title: "Why Choose SuAadi Herbal Delights?",
+    title: "Why Choose Suaadi Herbal Delights?",
     subtitle: "Experience the Power of Nature for Healthy Hair & Skin",
-    description1: "At SuAadi Herbal Delights, we believe true beauty begins with nature. Every product is handcrafted using carefully selected Ayurvedic herbs and botanical ingredients to deliver safe, effective, and chemical-free care for your hair and skin.",
-    description2: "Our mission is simple—to provide natural solutions that nourish, repair, and protect while maintaining your body's natural balance. Whether you're dealing with hair fall, dandruff, dry skin, or simply want healthier skin and stronger hair, SuAadi Herbal Delights is your trusted herbal companion.",
+    description1: "At Suaadi Herbal Delights, we believe true beauty begins with nature. Every product is handcrafted using carefully selected Ayurvedic herbs and botanical ingredients to deliver safe, effective, and chemical-free care for your hair and skin.",
+    description2: "Our mission is simple—to provide natural solutions that nourish, repair, and protect while maintaining your body's natural balance. Whether you're dealing with hair fall, dandruff, dry skin, or simply want healthier skin and stronger hair, Suaadi Herbal Delights is your trusted herbal companion.",
     trustTitle: "Why Thousands Trust Us",
     trustItems: [
       {
@@ -172,7 +172,7 @@ export function BenefitsSection({ t }: BenefitsSectionProps) {
             >
               <img 
                 src="/images/all_products.jpg" 
-                alt="SuAadi Herbal Delights Collection" 
+                alt="Suaadi Herbal Delights Collection" 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               {/* Subtle dark overlay gradient for readability */}

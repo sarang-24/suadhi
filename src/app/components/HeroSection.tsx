@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, MessageCircle, ShoppingBag, Leaf, Droplet, Sparkles, Hexagon } from "lucide-react";
+import { ChevronDown, MessageCircle, ShoppingBag, Leaf, Droplet, Sparkles, Hexagon, Trees, Sprout } from "lucide-react";
 
 interface HeroSectionProps {
   t: any;
@@ -44,7 +44,7 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
       id="home"
       ref={ref}
       style={{
-        background: "linear-gradient(160deg, #FFF8F0 0%, #f1f8eb 50%, #FFF8F0 100%)",
+        background: "linear-gradient(160deg, #FFF8F0 0%, #E6F0E0 50%, #F5F8F2 100%)",
         minHeight: "100vh",
         paddingTop: "90px",
         position: "relative",
@@ -82,20 +82,14 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
           right: 0,
           width: "55%",
           height: "100%",
-          background: "radial-gradient(ellipse at 70% 50%, rgba(79,125,27,0.12) 0%, transparent 70%)",
+          background: "linear-gradient(to right, #F5F8F2 0%, rgba(245,248,242,0.65) 50%, transparent 100%), url('/images/herbal_bg.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          opacity: 0.28,
           pointerEvents: "none",
         }}
       />
-      {/* Leaf decorations */}
-      {["top-12 left-12", "bottom-24 left-24", "top-1/3 right-12"].map((pos, i) => (
-        <div
-          key={i}
-          className={`absolute ${pos} opacity-[0.08] pointer-events-none select-none text-[#4F7D1B]`}
-          style={{ transform: `rotate(${i * 35}deg)` }}
-        >
-          <Leaf size={80} strokeWidth={1} />
-        </div>
-      ))}
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" style={{ position: "relative", zIndex: 10 }}>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -330,7 +324,7 @@ export function HeroSection({ t, onPageChange }: HeroSectionProps) {
             >
               <img
                 src="/images/all_products.jpg"
-                alt="SuAadi Herbal products composition"
+                alt="Suaadi Herbal products composition"
                 style={{ width: "100%", height: "460px", objectFit: "cover", display: "block" }}
               />
               <div

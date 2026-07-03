@@ -44,7 +44,7 @@ export function FloatingButtons({ lang }: FloatingButtonsProps) {
     if (action === "oil") {
       message = lang === "mr" 
         ? "नमस्ते! मला सुआदि हर्बल हेअर ऑइल (केसांच्या तेला) बद्दल अधिक माहिती हवी आहे."
-        : "Hi! I want to know more about the SuAadi Herbal Hair Oil.";
+        : "Hi! I want to know more about the Suaadi Herbal Hair Oil.";
     } else if (action === "range") {
       message = lang === "mr"
         ? "नमस्ते! मला आपल्या हर्बल हेअर सोप, शॅम्पू आणि बॉडी वॉश बद्दल अधिक माहिती हवी आहे."
@@ -52,7 +52,7 @@ export function FloatingButtons({ lang }: FloatingButtonsProps) {
     } else if (action === "hello") {
       message = lang === "mr"
         ? "नमस्ते सुआदि टीम! फक्त संपर्क साधण्यासाठी संदेश पाठवला आहे."
-        : "Hi SuAadi team! Just dropping a message to say hello.";
+        : "Hi Suaadi team! Just dropping a message to say hello.";
     }
 
     const whatsappUrl = `https://wa.me/918108005539?text=${encodeURIComponent(message)}`;
@@ -135,7 +135,7 @@ export function FloatingButtons({ lang }: FloatingButtonsProps) {
                 </div>
                 <div>
                   <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: "14px", fontWeight: 600 }}>
-                    {lang === "mr" ? "सुआदि हर्बल सपोर्ट" : "SuAadi Support"}
+                    {lang === "mr" ? "सुआदि हर्बल सपोर्ट" : "Suaadi Support"}
                   </div>
                   <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", opacity: 0.8 }}>
                     {lang === "mr" ? "काही मिनिटांत प्रतिसाद" : "Typically replies in minutes"}
@@ -187,11 +187,11 @@ export function FloatingButtons({ lang }: FloatingButtonsProps) {
                   gap: "4px",
                 }}
               >
-                <span style={{ fontWeight: 600, color: "#2E5B1C", fontSize: "11px" }}>SuAadi Support</span>
+                <span style={{ fontWeight: 600, color: "#2E5B1C", fontSize: "11px" }}>Suaadi Support</span>
                 <span>
                   {lang === "mr"
                     ? "नमस्ते! 🙏 सुआदि हर्बल डिलाइट्समध्ये आपले स्वागत आहे. आज आम्ही आपल्याला कशी मदत करू शकतो?"
-                    : "Namaste! 🙏 Welcome to SuAadi Herbal Delights. How can we help you today?"}
+                    : "Namaste! 🙏 Welcome to Suaadi Herbal Delights. How can we help you today?"}
                 </span>
               </div>
 

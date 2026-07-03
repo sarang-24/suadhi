@@ -224,33 +224,36 @@ export function LoadingScreen({ lang }: LoadingScreenProps) {
               </motion.div>
             </div>
 
-            {/* Brand Title */}
-            <h1
-              style={{
-                color: "#2E5B1C",
-                fontSize: "34px",
-                fontWeight: 700,
-                letterSpacing: "-0.5px",
-                lineHeight: 1.2,
-                margin: 0,
-              }}
-            >
-              SuAadi
-            </h1>
-            
-            <p
-              style={{
-                color: "#C8A96A",
-                fontSize: "11px",
-                fontWeight: 600,
-                letterSpacing: "3px",
-                textTransform: "uppercase",
-                marginTop: "4px",
-                marginBottom: "24px",
-              }}
-            >
-              {lang === "mr" ? "हर्बल डिलाइट्स" : "Herbal Delights"}
-            </p>
+            {/* Brand Logo */}
+            <div className="flex flex-col items-center justify-center gap-1.5 mb-6">
+              <motion.img
+                src="/images/logo_cropped.png"
+                alt="Suaadi"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.8 }}
+                style={{
+                  height: "44px",
+                  width: "auto",
+                  objectFit: "contain",
+                }}
+              />
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.9 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                style={{
+                  color: "#C8A96A",
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  letterSpacing: "3px",
+                  textTransform: "uppercase",
+                  marginTop: "2px",
+                }}
+              >
+                {lang === "mr" ? "हर्बल डिलाइट्स" : "Herbal Delights"}
+              </motion.div>
+            </div>
 
             {/* Ancient Sanskrit Mantra Accent */}
             <motion.div

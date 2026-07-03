@@ -401,7 +401,7 @@ const localizedProductDetails: Record<number, {
       { name: "तीळ तेल", benefit: "टाळूमध्ये खोलवर शोषले जाते, मुळांचे पोषण करते आणि ओलावा टिकवून ठेवते." },
       { name: "जास्वंद", benefit: "अमीनो ॲसिडने समृद्ध, केसांना मऊ करते आणि नैसर्गिक उत्कृष्ट चमक देते." },
     ],
-    usageEn: "Apply a small amount to your scalp and massage gently with fingertips in circular motions. Leave it on for at least an hour or overnight before washing with SuAadi Herbal Shampoo. For best results, use 2-3 times a week.",
+    usageEn: "Apply a small amount to your scalp and massage gently with fingertips in circular motions. Leave it on for at least an hour or overnight before washing with Suaadi Herbal Shampoo. For best results, use 2-3 times a week.",
     usageMr: "टाळूवर थोडे तेल लगावून बोटांच्या टोकांनी वर्तुळाकार हालचालींमध्ये हळूवारपणे मसाज करा. सुआदि हर्बल शॅम्पूने धुण्यापूर्वी किमान एक तास किंवा रात्रभर ठेवा. सर्वोत्तम परिणामांसाठी आठवड्यातून २-३ वेळा वापरा.",
     skinHairTypeEn: "All Hair Types, excellent for thinning hair and dry scalp.",
     skinHairTypeMr: "सर्व प्रकारच्या केसांसाठी, विशेषतः पातळ केस आणि कोरड्या टाळूसाठी सर्वोत्तम.",

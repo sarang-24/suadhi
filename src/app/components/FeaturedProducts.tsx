@@ -78,15 +78,9 @@ export function FeaturedProducts({ products, onAddToCart, onViewDetails, t, isTe
     <section
       id="products"
       ref={ref}
-      style={{ background: "#FFF8F0", padding: "100px 0", position: "relative", overflow: "hidden" }}
+      style={{ background: "#F5F8F2", padding: "100px 0", position: "relative", overflow: "hidden" }}
     >
-      {/* Decorative leaf backgrounds */}
-      <div className="absolute top-10 left-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[15deg] hidden md:block">
-        <Leaf size={240} strokeWidth={0.5} />
-      </div>
-      <div className="absolute bottom-20 right-[-5%] opacity-[0.03] text-[#4F7D1B] pointer-events-none rotate-[-30deg] hidden md:block">
-        <Leaf size={220} strokeWidth={0.5} />
-      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">

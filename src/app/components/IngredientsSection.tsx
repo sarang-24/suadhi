@@ -64,7 +64,7 @@ export function IngredientsSection({ t }: IngredientsSectionProps) {
     <section
       ref={ref}
       style={{
-        background: "linear-gradient(180deg, #f1f8eb 0%, #FFF8F0 100%)",
+        background: "linear-gradient(180deg, #E6F0E0 0%, #F5F8F2 100%)",
         padding: "100px 0",
         position: "relative",
         overflow: "hidden",
